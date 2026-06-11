@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estación de Sintetizador Modular Avanzado</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-container">
+        <h1>Estación de Audio Experimental Avanzada</h1>
+        
+        <div class="generators-wrapper">
+            <div class="card" id="gen-1">
+                <h2>Generador 1 (Controla el Piano)</h2>
+                <div class="control-group">
+                    <label for="wave-type-1">Tipo de Onda</label>
+                    <select id="wave-type-1">
+                        <option value="sine">Senoidal</option>
+                        <option value="sawtooth">Diente de Sierra</option>
+                        <option value="square">Cuadrada</option>
+                        <option value="triangle">Triangular</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="volume-1">Volumen Máster: <span id="vol-val-1">50</span>%</label>
+                    <input type="range" id="volume-1" min="0" max="100" value="50">
+                </div>
+
+                <hr>
+                <h3>Envolvente (ADSR)</h3>
+                <div class="control-grid">
+                    <div class="control-group">
+                        <label for="env-attack">Attack (s): <span id="attack-val">0.01</span></label>
+                        <input type="range" id="env-attack" min="0.005" max="2" value="0.01" step="0.01">
+                    </div>
+                    <div class="control-group">
+                        <label for="env-decay">Decay (s): <span id="decay-val">0.3</span></label>
+                        <input type="range" id="env-decay" min="0.01" max="2" value="0.3" step="0.01">
+                    </div>
+                    <div class="control-group">
+                        <label for="env-sustain">Sustain: <span id="sustain-val">0.5</span></label>
+                        <input type="range" id="env-sustain" min="0" max="1" value="0.5" step="0.01">
+                    </div>
+                    <div class="control-group">
+                        <label for="env-release">Release (s): <span id="release-val">0.4</span></label>
+                        <input type="range" id="env-release" min="0.01" max="3" value="0.4" step="0.01">
+                    </div>
+                </div>
+
+                <hr>
+                <h3>Filtros Colectivos</h3>
+                <div class="control-group">
+                    <label for="filter-lp">Pasa Bajos (Hz): <span id="lp-val">20000</span></label>
+                    <input type="range" id="filter-lp" min="40" max="20000" value="20000" step="1">
+                </div>
+                <div class="control-group">
+                    <label for="filter-hp">Pasa Altos (Hz): <span id="hp-val">20</span></label>
+                    <input type="range" id="filter-hp" min="20" max="5000" value="20" step="1">
+                </div>
+
+                <hr>
+                <h3>Modulador LFO</h3>
+                <div class="control-group">
+                    <label for="lfo-wave">Onda LFO</label>
+                    <select id="lfo-wave">
+                        <option value="sine">Senoidal</option>
+                        <option value="triangle">Triangular</option>
+                        <option value="sawtooth">Diente de Sierra</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="lfo-freq">Frecuencia LFO: <span id="lfo-freq-val">5</span> Hz</label>
+                    <input type="range" id="lfo-freq" min="0.1" max="20" value="5" step="0.1">
+                </div>
+                <div class="control-group">
+                    <label for="lfo-depth">Intensidad (Depth): <span id="lfo-depth-val">50</span>%</label>
+                    <input type="range" id="lfo-depth" min="0" max="100" value="50">
+                </div>
+                <div class="control-group">
+                    <label for="lfo-target">Asignar LFO Destino:</label>
+                    <select id="lfo-target">
+                        <option value="none">Ninguno (Apagado)</option>
+                        <option value="pitch">Frecuencia (Vibrato)</option>
+                        <option value="filter">Filtro Pasa Bajos (Wah-Wah)</option>
+                        <option value="volume">Volumen (Tremolo)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="card" id="gen-2">
+                <h2>Generador 2 (Fijo Independiente)</h2>
+                <div class="control-group">
+                    <label for="wave-type-2">Tipo de Onda</label>
+                    <select id="wave-type-2">
+                        <option value="sine">Senoidal</option>
+                        <option value="sawtooth">Diente de Sierra</option>
+                        <option value="square">Cuadrada</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="frequency-2">Frecuencia: <span id="freq-val-2">440</span> Hz</label>
+                    <input type="range" id="frequency-2" min="20" max="2000" value="440" step="1">
+                </div>
+                <div class="control-group">
+                    <label for="volume-2">Volumen: <span id="vol-val-2">50</span>%</label>
+                    <input type="range" id="volume-2" min="0" max="100" value="50" step="1">
+                </div>
+                <button id="play-btn-2">Iniciar Tono Fijo 2</button>
+            </div>
+        </div>
+
+        <div class="card visualizer-container">
+            <h3>Visualizador de Onda en Tiempo Real</h3>
+            <canvas id="oscilloscope"></canvas>
+        </div>
+
+        <div class="card piano-container">
+            <div class="piano-controls">
+                <h2>Teclado Controlador Synth</h2>
+                <div class="control-item">
+                    <label for="piano-volume">Sensibilidad: </label>
+                    <input type="range" id="piano-volume" min="0" max="100" value="80">
+                </div>
+                <div class="control-item">
+                    <label for="show-keys">Show Keys</label>
+                    <label class="switch">
+                        <input type="checkbox" id="show-keys" checked>
+                        <span class="slider-toggle"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="piano-keys">
+                <div class="key white" data-key="a" data-note="C4"><span>A</span></div>
+                <div class="key black" data-key="w" data-note="C#4"><span>W</span></div>
+
+                <div class="key white" data-key="s" data-note="D4"><span>S</span></div>
+                <div class="key black" data-key="e" data-note="D#4"><span>E</span></div>
+
+                <div class="key white" data-key="d" data-note="E4"><span>D</span></div>
+
+                <div class="key white" data-key="f" data-note="F4"><span>F</span></div>
+                <div class="key black" data-key="t" data-note="F#4"><span>T</span></div>
+
+                <div class="key white" data-key="g" data-note="G4"><span>G</span></div>
+                <div class="key black" data-key="y" data-note="G#4"><span>Y</span></div>
+
+                <div class="key white" data-key="h" data-note="A4"><span>H</span></div>
+                <div class="key black" data-key="u" data-note="A#4"><span>U</span></div>
+
+                <div class="key white" data-key="j" data-note="B4"><span>J</span></div>
+
+                <div class="key white" data-key="k" data-note="C5"><span>K</span></div>
+                <div class="key black" data-key="o" data-note="C#5"><span>O</span></div>
+
+                <div class="key white" data-key="l" data-note="D5"><span>L</span></div>
+                <div class="key black" data-key="p" data-note="D#5"><span>P</span></div>
+                
+                <div class="key white" data-key=";" data-note="E5"><span>;</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
